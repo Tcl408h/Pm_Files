@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject generated or credential files from Git
+        shell: bash
+        run: |
+          forbidden='(^|/)node_modules/|(^|/)(state\.json|open-url\.txt|\.env[^/]*|\.npmrc|\.pypirc|id_rsa|id_ed25519)$|\.(tgz|log)$'
+          if git ls-files | rg "$forbidden"; then
+            echo "Generated runtime, archives, logs, or credential files must not be committed." >&2
+            exit 1
+          fi

@@ -1,56 +1,275 @@
 <!doctype html>
+<!--
+  功能讲解模板 v2.0
+  使用前替换：功能名称、PROJECT-ID、F001、文档版本、日期、DATA.images、DATA.pages、DATA.points、DATA.riskNames、DATA.chapters。
+  本文件中的图片、项目、字段和规则均为结构示例；交付前删除所有示例文字并替换为真实材料。
+-->
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>原型与 PRD · 设计审阅模板</title>
+<title>功能名称｜功能讲解模板</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#243247;background:#f3f5f8;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}button{font:inherit;cursor:pointer;border:1px solid #d4dbe6;background:white;border-radius:7px;padding:7px 13px;color:inherit}button:hover{background:#edf3ff}button:focus-visible{outline:3px solid #a7c3ff}header{padding:16px 24px;background:#fff;border-bottom:1px solid #dce2eb;display:flex;gap:16px;align-items:center;flex-wrap:wrap}h1{font-size:20px;margin:0}h2{font-size:19px;margin:0 0 16px}h3{font-size:15px;margin:22px 0 8px}p{margin:8px 0}.meta{font-size:13px;color:#627087}.badge{display:inline-block;border-radius:20px;padding:2px 9px;background:#fff0d0;color:#77520a;font-size:12px}.layout{display:grid;grid-template-columns:190px minmax(360px,1fr) minmax(320px,420px);min-height:calc(100vh - 105px)}nav{padding:22px 14px;border-right:1px solid #dce2eb}nav button{display:block;width:100%;text-align:left;margin:7px 0;background:transparent;border-color:transparent}nav button[aria-current=page]{background:#e3ecff;color:#2455bd;font-weight:600}main{padding:24px;min-width:0}aside{background:white;border-left:1px solid #dce2eb;padding:24px;min-width:0}.toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}.canvas{background:#fff;border:1px solid #dce2eb;border-radius:12px;padding:24px;min-height:370px}.note{border-left:3px solid #95b4f3;background:#f1f5fe;padding:10px 14px;font-size:13px}.primary{background:#285dcc;color:white;border-color:#285dcc}.row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid #e6eaf0}.rule{padding:10px 0;border-bottom:1px solid #edf0f5}.rule strong{display:block}.id{font:12px ui-monospace,monospace;color:#65758e}dl{display:grid;grid-template-columns:90px 1fr;gap:12px}dt{color:#6b7789}dd{margin:0}.toast{min-height:28px;color:#24623c;margin-top:16px}.wide .layout{grid-template-columns:190px minmax(360px,1fr)}.wide aside{display:none}footer{font-size:12px;color:#68758a;margin-top:24px}@media(max-width:1050px){.layout{grid-template-columns:160px minmax(0,1fr)}aside{grid-column:2;border-top:1px solid #dce2eb}.wide .layout{grid-template-columns:160px minmax(0,1fr)}}@media(max-width:640px){.layout,.wide .layout{display:block}nav{border-right:0;border-bottom:1px solid #dce2eb;padding:10px}nav button{display:inline-block;width:auto}main,aside{padding:16px}.canvas{padding:16px}header{padding:14px}.toolbar{flex-wrap:wrap}}
+:root{--ink:#24334c;--muted:#687b93;--line:#dbe3ee;--blue:#2f67b6;--soft:#eaf0fb;--paper:#fff;--bg:#f4f6fa;--warn:#9a5b16}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+button,input,select{font:inherit;color:inherit}button,select{border:1px solid #cbd6e5;border-radius:7px;background:#fff;padding:7px 12px}button{cursor:pointer}button:hover{background:#edf3ff}button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #92b4f3;outline-offset:3px}button:disabled{cursor:default;opacity:.75}
+header{padding:20px 28px;background:#fff;border-bottom:1px solid var(--line)}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:23px;margin:0 0 3px}h2{font-size:20px;margin:0 0 14px}h3{font-size:16px;margin:16px 0 8px}h4{font-size:14px;margin:13px 0 6px}p{margin:8px 0}.meta{font-size:12px;color:var(--muted)}.tag{display:inline-block;border-radius:16px;padding:3px 10px;font-size:12px;color:#335c96;background:#e8effb}.notice{border-left:3px solid #7da3e4;background:#eaf0fb;padding:11px 15px;margin:12px 0}
+.shell{display:grid;grid-template-columns:205px minmax(0,1fr);max-width:1800px;margin:auto}nav{padding:20px 12px}nav .group{font-size:11px;color:#77889e;padding:10px 10px 3px}nav button{width:100%;text-align:left;border-color:transparent;background:transparent;margin:2px 0}nav button[aria-current=page]{color:#2354a0;background:#e0ebfc;font-weight:600}
+main{padding:22px;min-width:0}.toolbar{margin-bottom:14px}.source{border:1px solid #d7e0ed;border-radius:9px;background:#fff;margin-bottom:20px;padding:12px 16px}.source summary{cursor:pointer;color:#526e9b}.source img{display:block;max-width:100%;height:auto;margin:12px auto}
+.workspace{position:relative;display:grid;grid-template-columns:minmax(300px,1fr) 68px minmax(340px,450px);gap:18px 0;align-items:start;isolation:isolate}.shot-board{grid-column:1;align-self:stretch;min-width:0;padding:22px 30px 22px 22px;border:1px solid #d9e2ef;border-radius:11px;background:#fff}.shot-stage{position:relative;width:760px;height:428px;max-width:100%;margin:12px auto;line-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f6f8fb;border:1px solid #e1e7f0;border-radius:7px}.shot-stage img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;border:0;border-radius:0;background:#f8fafc}.pin{position:absolute;transform:translate(-50%,-50%);width:31px;height:31px;padding:0;border:2px solid #5780c1;border-radius:50%;background:#fff;color:#28579b;font-size:12px;font-weight:700;z-index:4;box-shadow:0 0 0 4px #ffffffc9}.pin.active{background:#2f67b6;color:#fff}
+.point-card{grid-column:3;position:relative;min-width:0;padding:18px;border:1px solid #d9e2ef;border-radius:11px;background:#fff;z-index:2}.point-card.active{border-color:#6790d3;box-shadow:0 0 0 2px #6590d315}.port{position:absolute;left:-5px;top:30px;width:9px;height:9px;border:2px solid #5780c1;border-radius:50%;background:#fff}.point-title{border:0;background:none;padding:0;color:#2c589d;font-weight:700;font-size:15px;text-align:left}.version{width:100%;margin:9px 0}.rule-line{font-size:13px;padding:8px 0;border-bottom:1px solid #e7ecf5;overflow-wrap:anywhere}.point-details{border-top:1px solid #e7ecf5;margin-top:10px;padding-top:10px;font-size:13px}.point-details p{margin:7px 0}.point-details table{margin:9px 0}.comparison{padding:8px 10px;background:#fff8e9;border-radius:6px;font-size:12px}.risk-link{display:block;border:0;background:none;padding:3px 0;color:#3262a4;font-size:12px;text-align:left}.empty{padding:18px;border:1px dashed #b9c6d8;border-radius:7px;color:var(--muted);background:#fafcff}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}.lines path{fill:none;stroke:#9ab1d6;stroke-width:1.5}.lines path.focused{stroke:#3269bd;stroke-width:2.5}.lines .jump{pointer-events:stroke;cursor:pointer}.lines .hit{stroke:transparent!important;stroke-width:18;pointer-events:stroke;cursor:pointer}.lines path:focus{outline:none;stroke:#174c97;stroke-width:3}
+.reading,.full-body{padding:26px;background:#fff;border:1px solid #dbe3ef;border-radius:10px}.reading h2,.full-body h2{margin-top:28px}.reading h2:first-child,.full-body h2:first-child{margin-top:0}.table-scroll{overflow-x:auto;margin:14px 0}table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:9px;border:1px solid #e1e7f0;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#f3f7fc}.risk{padding:14px;margin:14px 0;border:1px solid #dbe3ef;border-radius:8px;background:#fbfcff}.risk:target{box-shadow:0 0 0 3px #8db0e7}
+.full-view{position:fixed;inset:0;overflow:auto;background:var(--bg);z-index:20;padding:0 18px 28px}.fullbar{position:sticky;top:0;padding:13px 4px;background:var(--bg);z-index:2}.full-body{max-width:1100px;margin:auto}.image-view{position:fixed;inset:0;overflow:auto;background:#edf2f8;z-index:25;padding:18px}.image-view>.bar{position:sticky;top:0;z-index:2;background:#edf2f8;padding-bottom:12px}.image-view img{display:block;max-width:100%;height:auto;margin:auto;background:#fff}
+.footer-note{font-size:12px;color:var(--muted);margin-top:18px}
+body.wide .workspace{grid-template-columns:minmax(0,1fr)}body.wide .point-card,body.wide .lines{display:none}body.wide .shot-board{grid-column:1}
+@media(max-width:1100px){.shell{display:block}nav{display:flex;gap:3px;overflow:auto;padding:8px 14px;border-bottom:1px solid var(--line)}nav .group{display:none}nav button{width:auto;white-space:nowrap}main{padding:16px}.workspace{grid-template-columns:minmax(280px,1fr) 44px minmax(320px,400px)}}
+@media(max-width:760px){header{padding:16px}main{padding:12px}.shot-stage{width:100%;height:300px}.workspace{display:block}.shot-board{margin-bottom:22px;padding:16px 24px 16px 16px}.point-card{margin:0 0 25px 12px}.point-card .port{left:20px;top:-5px}.lines{display:none}h1{font-size:20px}.full-body,.reading{padding:17px}}
 </style>
-<!--
-  ════════════════════════════════════════════════════════════════
-  模板说明（生成具体功能时保留本注释块并更新以下字段）
-  ------------------------------------------------------------------
-  模板名称：原型与 PRD · 设计审阅模板
-  模板版本：v0.1
-  骨架来源：产品方提供的审阅模板 HTML（未改动样式与结构）
-  用法    ：复制本文件 → 替换 design 对象中的 overview / P01 / P02 …
-            等页面与规则编号 → 同步更新 <header> 中的项目 / 功能 / 版本
-  —— 以下字段由需求转化智能体在生成具体功能时填写 ——
-  生成时间：<未填充>
-  条目范围：<未填充>
-  对应原型：<未填充>
-  未完成项：<未填充>
-  ════════════════════════════════════════════════════════════════
--->
-<header><h1>客户跟进任务 · 设计审阅</h1><span class="badge">虚构示例 · 全部待审阅</span><span class="meta">项目 DEMO / 功能 F001 / 设计 v0.1</span></header>
-<div class="layout">
-<nav aria-label="设计页面"><div class="meta">整体设计</div><button data-page="overview">范围与全局规则</button><div class="meta" style="margin-top:22px">页面原型</div><button data-page="list">P01 · 任务列表</button><button data-page="detail">P02 · 任务详情</button><p class="meta">切换页面后，PRD 自动定位。示例数据仅在当前浏览器内存中生效。</p></nav>
-<main><div class="toolbar"><span id="location" class="meta"></span><button id="expand" aria-pressed="false">展开原型</button></div><div id="prototype" class="canvas"></div><p id="feedback" class="toast" role="status" aria-live="polite"></p><footer>这是审阅模板，非生产应用。替换为当前功能内容后交付；模板示例不能作为已确认需求。</footer></main>
-<aside aria-label="对应 PRD"><div class="toolbar"><strong>对应 PRD</strong><span class="badge">待审阅</span></div><div id="prd"></div></aside>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div><h1>功能名称｜功能讲解</h1><div class="meta">PROJECT-ID / F001 · 文档 0.1 · YYYY-MM-DD · 模板示例</div></div>
+    <div class="bar"><button id="source-open">查看需求原图</button><button id="full-open">完整需求正文</button></div>
+  </div>
+  <p class="meta">左侧按七个阅读阶段组织；页面功能点以实际截图为主画面，点击标记、连线或说明标题可互相定位。</p>
+</header>
+<div class="shell">
+  <nav aria-label="功能讲解目录">
+    <div class="group">需求概览</div><button data-view="overview">背景与流程</button>
+    <div class="group">本次变更</div><button data-view="changes">变化与材料</button>
+    <div class="group">页面与功能点</div><div id="page-nav"></div>
+    <div class="group">规则与边界</div><button data-view="rules">规则与数据口径</button>
+    <div class="group">风险评估</div><button data-view="risks">影响与应对</button>
+    <div class="group">验收标准</div><button data-view="acceptance">验收标准</button>
+    <div class="group">实施与测试交接</div><button data-view="handoff">AI 输入与接入约束</button>
+  </nav>
+  <main>
+    <div class="bar toolbar"><h2 id="location"></h2><div class="bar"><button id="reset">全部返回当前版</button><button id="expand" aria-pressed="false">展开画面</button></div></div>
+    <div id="source-region" class="source" hidden>
+      <details><summary id="source-caption">M01 · 示例材料</summary><img id="source-crop" alt="功能材料示例图"><p class="meta">此处是结构占位。正式使用时替换为当前功能的真实截图或授权材料，不以重绘冒充现状。</p></details>
+    </div>
+    <div id="workspace" class="workspace"><svg id="lines" class="lines" xmlns="http://www.w3.org/2000/svg" aria-label="功能点快速跳转连线"></svg></div>
+    <section id="reading" class="reading" hidden></section>
+    <p class="footer-note">单文件离线阅读模板 · 当前内容均为结构示例，正式交付前必须替换；截图、正文、样式和脚本全部内嵌。</p>
+  </main>
 </div>
+<section id="full-view" class="full-view" hidden role="dialog" aria-modal="true" aria-label="完整需求正文">
+  <div class="bar fullbar"><strong>完整需求正文 · 0.1</strong><button id="full-close">返回讲解位置</button></div>
+  <div id="full-body" class="full-body"></div>
+</section>
+<section id="image-view" class="image-view" hidden role="dialog" aria-modal="true" aria-label="需求原图">
+  <div class="bar"><strong>原始材料 · M01</strong><button id="source-close">返回讲解</button></div>
+  <img id="original-image" alt="当前功能需求原图">
+</section>
 <script>
-// 生成具体功能时，同时从产品设计.md 的对应页面与规则填充原型和说明。
-// 保留稳定编号、来源与确认状态；不要将此示例业务复制为真实需求。
-const design = {
- overview:{title:'范围与全局规则',rules:[['G01','本期范围','销售查看任务、打开详情并完成跟进。全部为虚构提议，未获业务确认。'],['G02','权限与边界','示例仅展示本人任务；主管操作、多人协作与真实权限判断未实现。'],['Q01','待确认问题','任务完成后是否允许撤回？本模板暂未制作撤回交互，不能据此认定不允许。']],acceptance:'确认本期范围、角色和完成规则后，再整理正式验收。'},
- list:{title:'P01 · 任务列表',rules:[['P01-R01','展示信息','展示任务名称、客户和当前状态；点击“查看详情”进入 P02。'],['P01-R02','页面切换','打开详情保留所选任务上下文；返回列表显示本次原型操作后的状态。'],['Q02','待确认问题','筛选、分页、空数据、加载失败的具体行为尚未定义。']],acceptance:'待审阅：打开列表中的任务后，详情应显示同一客户与任务；返回列表后，状态应与详情一致。'},
- detail:{title:'P02 · 任务详情',rules:[['P02-R01','完成任务','仅待跟进状态展示“完成任务”；点击后，本地示例状态变为已完成。'],['P02-R02','成功反馈','显示完成提示，按钮消失；返回列表后显示已完成。刷新后重置示例数据。'],['Q03','未覆盖的边界','真实提交失败、并发修改和无权限状态尚未设计，不代表已验证。']],acceptance:'待审阅：完成待跟进任务后，详情与列表均显示已完成；已完成任务不再展示完成按钮。'}
-};
-let page='list',completed=false;
-const prototype=document.getElementById('prototype'), prd=document.getElementById('prd'),feedback=document.getElementById('feedback');
-function render(next){
- page=next; feedback.textContent='';
- document.querySelectorAll('[data-page]').forEach(button=>{if(button.dataset.page===page)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});
- const data=design[page]; document.getElementById('location').textContent=data.title;
- prd.replaceChildren(); const title=document.createElement('h2');title.textContent=data.title;prd.append(title);
- data.rules.forEach(([id,name,text])=>{const section=document.createElement('section');section.className='rule';section.id=id;const code=document.createElement('span');code.className='id';code.textContent=id+' · 待审阅 · 模板示例';const heading=document.createElement('strong');heading.textContent=name;const content=document.createElement('p');content.textContent=text;section.append(code,heading,content);prd.append(section)});
- const acceptance=document.createElement('h3');acceptance.textContent='验收行为草案';const text=document.createElement('p');text.textContent=data.acceptance;prd.append(acceptance,text);
- if(page==='overview')prototype.innerHTML='<h2>客户跟进任务</h2><p>帮助销售查看并完成客户跟进任务。</p><div class="note">虚构示例：业务规则、页面和验收均待审阅。没有任何真实项目确认依据。</div><h3>用户流程</h3><p>任务列表 → 查看任务详情 → 完成任务 → 返回列表</p><button data-go="list" class="primary">进入原型</button>';
- if(page==='list')prototype.innerHTML='<h2>我的任务</h2><p class="meta">共 1 条任务 · 虚构数据</p><div class="row"><div><strong>了解续约意向</strong><div class="meta">示例客户 A · '+(completed?'已完成':'待跟进')+'</div></div><button data-go="detail">查看详情</button></div>';
- if(page==='detail')prototype.innerHTML='<button data-go="list">← 返回任务列表</button><h2 style="margin-top:24px">了解续约意向</h2><dl><dt>客户</dt><dd>示例客户 A</dd><dt>任务状态</dt><dd>'+(completed?'已完成':'待跟进')+'</dd><dt>任务说明</dt><dd>联系客户了解续约计划。</dd></dl>'+(completed?'<p class="note">本次示例操作已完成，可返回列表核对状态。</p>':'<button id="complete" class="primary">完成任务</button>');
+'use strict';
+const $=id=>document.getElementById(id);
+function el(tag,text,cls){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;}
+function placeholder(title){
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">'+
+    '<rect width="1400" height="820" fill="#eef3f9"/>'+
+    '<rect x="52" y="42" width="1296" height="82" rx="12" fill="#ffffff" stroke="#cfdbea"/>'+
+    '<rect x="52" y="148" width="254" height="624" rx="12" fill="#ffffff" stroke="#dbe4ef"/>'+
+    '<rect x="330" y="148" width="1018" height="624" rx="12" fill="#ffffff" stroke="#dbe4ef"/>'+
+    '<rect x="82" y="76" width="190" height="16" rx="8" fill="#5f7da8"/>'+
+    '<rect x="82" y="186" width="156" height="13" rx="6" fill="#9cabc0"/>'+
+    '<rect x="82" y="226" width="176" height="13" rx="6" fill="#c0cad8"/>'+
+    '<rect x="82" y="266" width="132" height="13" rx="6" fill="#c0cad8"/>'+
+    '<rect x="82" y="306" width="162" height="13" rx="6" fill="#c0cad8"/>'+
+    '<rect x="366" y="184" width="280" height="24" rx="8" fill="#3c628f"/>'+
+    '<rect x="366" y="238" width="930" height="54" rx="8" fill="#f6f8fb" stroke="#dbe4ef"/>'+
+    '<rect x="366" y="316" width="930" height="48" rx="7" fill="#f7f9fc" stroke="#e0e7f0"/>'+
+    '<rect x="366" y="380" width="930" height="48" rx="7" fill="#f7f9fc" stroke="#e0e7f0"/>'+
+    '<rect x="366" y="444" width="930" height="48" rx="7" fill="#f7f9fc" stroke="#e0e7f0"/>'+
+    '<rect x="366" y="526" width="430" height="184" rx="9" fill="#f9fbfe" stroke="#dbe4ef"/>'+
+    '<rect x="826" y="526" width="470" height="184" rx="9" fill="#f9fbfe" stroke="#dbe4ef"/>'+
+    '<text x="700" y="675" text-anchor="middle" fill="#536b8c" font-family="Microsoft YaHei,Arial" font-size="30" font-weight="600">'+title+'</text>'+
+    '<text x="700" y="716" text-anchor="middle" fill="#8a9bb1" font-family="Microsoft YaHei,Arial" font-size="18">替换为当前功能实际截图 · 示例结构不是业务内容</text>'+
+    '</svg>';
+  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
 }
-document.addEventListener('click',event=>{const nav=event.target.closest('[data-page],[data-go]');if(nav)render(nav.dataset.page||nav.dataset.go);if(event.target.id==='complete'){completed=true;render('detail');feedback.textContent='任务已完成（仅本地示例），可返回列表核对。'}});
-document.getElementById('expand').addEventListener('click',event=>{const expanded=document.body.classList.toggle('wide');event.target.setAttribute('aria-pressed',String(expanded));event.target.textContent=expanded?'恢复同屏':'展开原型'});
-render(page);
+const image=placeholder('功能页面截图占位');
+const DATA={
+  projectId:'PROJECT-ID',featureId:'F001',version:'0.1',
+  labels:{overview:'需求概览',changes:'本次变更',rules:'规则与边界',risks:'风险评估',acceptance:'验收标准',handoff:'实施与测试交接'},
+  images:{original:image,page:image},
+  pages:{
+    P01:{title:'P01 示例页面',caption:'页面入口与信息区域示例',image:'page'},
+    P02:{title:'P02 示例详情',caption:'字段、操作与反馈示例',image:'page'},
+    P03:{title:'P03 结果与恢复',caption:'结果、失败与恢复示例',image:'page'}
+  },
+  riskNames:{RK01:'示例风险名称',RK02:'示例边界风险'},
+  points:[
+    {id:'P01-A01',page:'P01',number:'01',title:'入口与可见范围',rules:['R01'],acceptance:'AC01',risks:['RK01'],latest:'v1',versions:[
+      {id:'v1',date:'YYYY-MM-DD',fields:{位置:'替换为需求原文中的入口位置。',含义:'说明谁在什么条件下看到该入口。',结果:'说明点击后的可见结果。',来源:'需求原文 / 材料编号'},visual:{kind:'screenshot',image:'page',materialId:'M01',caption:'示例页面',anchor:{x:.15,y:.28}}}
+    ]},
+    {id:'P01-A02',page:'P01',number:'02',title:'列表与状态',rules:['R02','R03'],acceptance:'AC02—AC04',risks:['RK02'],latest:'v2',versions:[
+      {id:'v1',date:'YYYY-MM-DD',fields:{字段:'旧版字段口径示例。',状态:'旧版状态展示示例。',操作:'旧版操作说明示例。'},visual:{kind:'screenshot',image:'page',materialId:'M01',caption:'示例页面',anchor:{x:.53,y:.45}}},
+      {id:'v2',date:'YYYY-MM-DD',fields:{字段:'替换为当前需求原文。',状态:'替换为当前可见状态及条件。',操作:'替换为点击后的成功与失败结果。',来源:'需求原文 / 材料编号'},visual:{kind:'screenshot',image:'page',materialId:'M01',caption:'示例页面',anchor:{x:.53,y:.45}}}
+    ]},
+    {id:'P01-A03',page:'P01',number:'03',title:'主操作与反馈',rules:['R04'],acceptance:'AC05—AC06',risks:['RK01'],latest:'v1',versions:[
+      {id:'v1',date:'YYYY-MM-DD',fields:{前置条件:'替换为操作前置条件。',成功结果:'替换为可观察成功结果。',失败与恢复:'替换为失败反馈、保留输入与恢复路径。'},visual:{kind:'screenshot',image:'page',materialId:'M01',caption:'示例页面',anchor:{x:.81,y:.24}}}
+    ]},
+    {id:'P02-A01',page:'P02',number:'04',title:'字段与校验',rules:['R05','R06'],acceptance:'AC07—AC09',risks:['RK02'],latest:'v1',versions:[
+      {id:'v1',date:'YYYY-MM-DD',fields:{字段:'替换为字段名称、来源与显示条件。',校验:'替换为需求原文中的必填、范围和错误提示。',边界:'替换为空值、边界值或特殊状态。'},visual:{kind:'screenshot',image:'page',materialId:'M01',caption:'示例详情',anchor:{x:.68,y:.52}}}
+    ]},
+    {id:'P03-A01',page:'P03',number:'05',title:'结果与恢复',rules:['R07'],acceptance:'AC10—AC12',risks:['RK01','RK02'],latest:'v1',versions:[
+      {id:'v1',date:'YYYY-MM-DD',fields:{结果:'替换为结果字段与含义。',异常:'替换为接口、权限或数据缺失时的表现。',恢复:'替换为保留输入、重试或返回方式。'},visual:{kind:'screenshot',image:'page',materialId:'M01',caption:'示例结果页',anchor:{x:.55,y:.64}}}
+    ]}
+  ],
+  chapters:[
+    '<h2>1. 背景、目标与范围</h2><p class="meta">示例占位：替换为当前需求正文原文。</p>',
+    '<h2>2. 现状依据与本次变更</h2><p class="meta">示例占位：列明材料、改前改后、影响与保留范围。</p>',
+    '<h2>3. 角色与业务流程</h2><p class="meta">示例占位：说明角色、入口、主路径、分支与结果。</p>',
+    '<h2>4. 页面与交互</h2><p class="meta">示例占位：按页面写定位、布局、字段、操作、反馈与恢复。</p>',
+    '<h2>5. 业务规则与数据说明</h2><p class="meta">示例占位：集中定义规则、输入输出、优先级和边界。</p>',
+    '<h2>6. 异常、边界与影响范围</h2><p class="meta">示例占位：说明空、加载、错误、权限、历史数据和上下游影响。</p>',
+    '<h2>7. 风险评估</h2><article class="risk" id="risk-RK01" data-risk="RK01"><h3>RK01 · 示例风险名称</h3><p>触发条件、影响范围、判断依据、应对验证和剩余风险均替换为需求材料中的真实内容。</p></article><article class="risk" id="risk-RK02" data-risk="RK02"><h3>RK02 · 示例边界风险</h3><p>缺少样本时明确说明无法估计概率，不默认风险已经消除。</p></article>',
+    '<h2>8. 验收标准</h2><p class="meta">示例占位：使用稳定编号，写前置条件、操作或事件、可观察结果。</p>',
+    '<h2>9. 实施与测试交接</h2><p class="meta">示例占位：给出页面/点→规则→验收→风险映射、输入输出、既有依赖与接入约束。</p>'
+  ]
+};
+const pages=DATA.pages,points=DATA.points;
+const readingMap={overview:[0,2],changes:[1],rules:[4,5],risks:[6],acceptance:[7],handoff:[8]};
+const chosen=new Map(points.map(point=>[point.id,point.latest]));
+let currentView='P01',activePoint='P01-A01',wide=false,pendingFrame=false,returnFocus=null;
+
+function versionOf(point){return point.versions.find(version=>version.id===chosen.get(point.id));}
+function compareVersions(point,version){
+  const latest=point.versions.find(item=>item.id===point.latest);
+  return Object.keys({...version.fields,...latest.fields}).filter(key=>version.fields[key]!==latest.fields[key]);
+}
+function renderCard(point,index){
+  const version=versionOf(point);
+  const card=el('article','','point-card'+(point.id===activePoint?' active':''));
+  card.dataset.card=point.id;card.tabIndex=-1;card.style.gridRow=String(index+1);
+  const port=el('span','','port');port.dataset.port=point.id;card.append(port);
+  const heading=el('button',point.number+' '+point.title,'point-title');heading.dataset.focus=point.id;card.append(heading);
+  const meta=[point.id,...point.rules];if(point.acceptance)meta.push(point.acceptance);card.append(el('p',meta.join(' · '),'meta'));
+  const select=el('select','','version');select.dataset.version=point.id;select.setAttribute('aria-label',point.id+'查看版本');
+  [...point.versions].reverse().forEach(item=>{
+    const option=el('option',item.id+(item.id===point.latest?' · 当前':' · 历史')+' · '+item.date);
+    option.value=item.id;select.append(option);
+  });
+  select.value=version.id;select.disabled=point.versions.length===1;card.append(select);
+  if(point.versions.length===1)card.append(el('p','首版当前效果；没有留存历史时不补造旧版。','meta'));
+  Object.entries(version.fields).forEach(([key,value])=>{
+    const line=el('div','','rule-line');line.append(el('strong',key+'：'),el('span',value));card.append(line);
+  });
+  if(version.detailsHtml){
+    const details=el('div','','point-details');details.innerHTML=version.detailsHtml;card.append(details);
+  }
+  if(version.id!==point.latest){
+    card.append(el('h4','所选历史 → 当前最新'));
+    compareVersions(point,version).forEach(key=>card.append(el('p',key+'：'+version.fields[key]+' → '+point.versions.find(item=>item.id===point.latest).fields[key],'comparison')));
+  }
+  point.risks.forEach(id=>{const risk=el('button',id+' · '+(DATA.riskNames[id]||'风险名称'),'risk-link');risk.dataset.risk=id;card.append(risk);});
+  return card;
+}
+function renderPage(pageId){
+  const page=pages[pageId],root=$('workspace'),svg=$('lines');
+  root.replaceChildren(svg);
+  const pagePoints=points.filter(point=>point.page===pageId);
+  const board=el('section','','shot-board');board.style.gridRow='1 / span '+Math.max(1,pagePoints.length);
+  board.append(el('div',page.title,'tag'),el('p',page.caption,'meta'));
+  const stage=el('div','','shot-stage');const img=el('img');img.src=DATA.images[page.image];img.alt=page.caption;img.dataset.shot='main';
+  stage.append(img);
+  pagePoints.forEach(point=>{
+    const version=versionOf(point),pin=el('button',point.number,'pin'+(point.id===activePoint?' active':''));
+    pin.dataset.pin=point.id;pin.style.left=(version.visual.anchor.x*100)+'%';pin.style.top=(version.visual.anchor.y*100)+'%';pin.setAttribute('aria-label',point.title+'：定位对应说明');stage.append(pin);
+  });
+  img.addEventListener('load',scheduleLines);
+  img.addEventListener('error',()=>{stage.dataset.failed='true';stage.querySelectorAll('[data-pin]').forEach(pin=>{pin.hidden=true;});stage.append(el('p','截图读取失败；未用重绘替代。','empty'));scheduleLines();});
+  board.append(stage);root.append(board);
+  pagePoints.forEach((point,index)=>root.append(renderCard(point,index)));
+  $('source-caption').textContent='M01 · '+page.caption;
+  $('source-crop').src=DATA.images[page.image];
+  scheduleLines();
+}
+function highlight(){
+  document.querySelectorAll('[data-pin],[data-card]').forEach(node=>{
+    const id=node.dataset.pin||node.dataset.card;node.classList.toggle('active',id===activePoint);
+  });
+}
+function focusPoint(id,toCard){
+  activePoint=id;highlight();
+  const target=$('workspace').querySelector(toCard?'[data-card="'+id+'"]':'[data-pin="'+id+'"]');
+  if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',behavior:'auto'});}
+  scheduleLines();
+}
+function curve(a,b,stacked){
+  return stacked
+    ? 'M '+a.x+' '+a.y+' C '+a.x+' '+(a.y+Math.max(16,Math.abs(b.y-a.y)/2))+', '+b.x+' '+(b.y-Math.max(16,Math.abs(b.y-a.y)/2))+', '+b.x+' '+b.y
+    : 'M '+a.x+' '+a.y+' C '+(a.x+Math.max(22,Math.abs(b.x-a.x)/2))+' '+a.y+', '+(b.x-Math.max(22,Math.abs(b.x-a.x)/2))+' '+b.y+', '+b.x+' '+b.y;
+}
+function drawLines(){
+  pendingFrame=false;
+  const root=$('workspace'),svg=$('lines');svg.replaceChildren();
+  if(root.hidden||wide||!$('full-view').hidden||!$('image-view').hidden)return;
+  const stage=root.querySelector('[data-shot]');
+  if(!stage||!stage.complete||!stage.naturalWidth||stage.closest('[data-failed]'))return;
+  const rect=root.getBoundingClientRect();svg.setAttribute('viewBox','0 0 '+rect.width+' '+rect.height);
+  const stacked=window.matchMedia('(max-width:760px)').matches;
+  points.filter(point=>point.page===currentView).forEach(point=>{
+    const pin=root.querySelector('[data-pin="'+point.id+'"]'),port=root.querySelector('[data-port="'+point.id+'"]');if(!pin||!port)return;
+    const a=pin.getBoundingClientRect(),b=port.getBoundingClientRect();if(!a.width||!b.width)return;
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',curve({x:a.left+a.width/2-rect.left,y:a.top+a.height/2-rect.top},{x:b.left+b.width/2-rect.left,y:b.top+b.height/2-rect.top},stacked));
+    path.dataset.line=point.id;path.classList.add('jump');if(point.id===activePoint)path.classList.add('focused');path.setAttribute('role','link');path.setAttribute('tabindex','0');path.setAttribute('aria-label','定位'+point.title+'说明');
+    const hit=path.cloneNode(true);hit.removeAttribute('tabindex');hit.setAttribute('aria-hidden','true');hit.classList.add('hit');svg.append(hit,path);
+  });
+}
+function scheduleLines(){if(!pendingFrame){pendingFrame=true;requestAnimationFrame(drawLines);}}
+function hydrateSourceImages(parent){parent.querySelectorAll('[data-resource-key]').forEach(img=>{img.src=DATA.images[img.dataset.resourceKey]||'';});}
+function renderNavigation(){
+  const holder=$('page-nav');holder.replaceChildren();
+  Object.entries(DATA.pages).forEach(([id,page])=>{const button=el('button',page.title);button.dataset.view=id;holder.append(button);});
+}
+function show(view){
+  currentView=view;const page=pages[view];
+  $('workspace').hidden=!page;$('source-region').hidden=!page;$('reading').hidden=!!page;
+  $('expand').hidden=!page;$('reset').hidden=!page;
+  $('location').textContent=page?page.title:DATA.labels[view];
+  document.querySelectorAll('nav [data-view]').forEach(button=>{if(button.dataset.view===view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
+  if(page)renderPage(view);else{$('reading').innerHTML=readingMap[view].map(index=>DATA.chapters[index]).join('');hydrateSourceImages($('reading'));scheduleLines();}
+}
+function setWide(value){wide=value;document.body.classList.toggle('wide',value);$('expand').setAttribute('aria-pressed',String(value));$('expand').textContent=value?'恢复同屏':'展开画面';scheduleLines();}
+function openFull(riskId){
+  returnFocus=document.activeElement;$('full-view').hidden=false;
+  const target=riskId?$('full-body').querySelector('[data-risk="'+riskId+'"]'):null;
+  if(target){target.scrollIntoView({block:'start'});target.focus({preventScroll:true});}else $('full-close').focus();
+  scheduleLines();
+}
+function closeFull(){$('full-view').hidden=true;if(returnFocus&&document.body.contains(returnFocus))returnFocus.focus({preventScroll:true});scheduleLines();}
+document.addEventListener('click',event=>{
+  const nav=event.target.closest('[data-view]');if(nav){show(nav.dataset.view);return;}
+  const pin=event.target.closest('[data-pin]');if(pin){focusPoint(pin.dataset.pin,true);return;}
+  const heading=event.target.closest('[data-focus]');if(heading){focusPoint(heading.dataset.focus,false);return;}
+  const line=event.target.closest('[data-line]');if(line){focusPoint(line.dataset.line,true);return;}
+  const risk=event.target.closest('[data-risk]');if(risk){show('risks');const target=$('reading').querySelector('#risk-'+risk.dataset.risk);if(target){target.scrollIntoView({block:'start'});target.focus({preventScroll:true});}return;}
+});
+document.addEventListener('change',event=>{
+  const id=event.target.dataset.version;if(!id)return;
+  const point=points.find(item=>item.id===id);if(point&&point.versions.some(item=>item.id===event.target.value)){chosen.set(id,event.target.value);renderPage(currentView);const target=$('workspace').querySelector('[data-card="'+id+'"]');if(target)target.focus({preventScroll:true});}
+});
+document.addEventListener('keydown',event=>{
+  const line=event.target.closest('[data-line]');if(line&&(event.key==='Enter'||event.key===' ')){event.preventDefault();focusPoint(line.dataset.line,true);}
+  if(event.key==='Escape'){if(!$('image-view').hidden){$('image-view').hidden=true;$('source-open').focus();scheduleLines();}else if(!$('full-view').hidden)closeFull();}
+});
+$('reset').addEventListener('click',()=>{points.forEach(point=>chosen.set(point.id,point.latest));renderPage(currentView);});
+$('expand').addEventListener('click',()=>setWide(!wide));
+$('full-open').addEventListener('click',()=>openFull());$('full-close').addEventListener('click',closeFull);
+$('source-open').addEventListener('click',()=>{$('original-image').src=DATA.images.original;$('image-view').hidden=false;$('source-close').focus();scheduleLines();});
+$('source-close').addEventListener('click',()=>{$('image-view').hidden=true;$('source-open').focus();scheduleLines();});
+if(window.ResizeObserver){new ResizeObserver(scheduleLines).observe($('workspace'));}
+window.addEventListener('resize',scheduleLines);window.addEventListener('scroll',scheduleLines,true);
+$('full-body').innerHTML=DATA.chapters.join('');
+hydrateSourceImages($('full-body'));
+renderNavigation();
+show(currentView);
 </script>
+</body>
 </html>

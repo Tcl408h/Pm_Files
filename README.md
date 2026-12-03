@@ -1,22 +1,24 @@
-# IM_chat_group — 产品文件仓库
+# IM_Pm_file — 产品文件仓库
 
-产品侧可复用的封装资产仓库，统一用 git 管理。内容按**封装形态**分目录存放。
+[![CI](https://github.com/Tcl408h/IM_Pm_file/actions/workflows/ci.yml/badge.svg)](https://github.com/Tcl408h/IM_Pm_file/actions/workflows/ci.yml)
 
-## 四种封装形态
+产品侧可复用的封装资产仓库，统一用 Git 管理。仓库只保存可复用的源码、提示词、模板、许可和确认后需要留存的交付物；本机运行时、凭据、日志和安装产物不入库。
+
+## 封装与项目运行时
 
 | 形态 | 目录 | 说明 | 当前状态 |
 |---|---|---|---|
 | Skill 封装 | [`skills/`](skills/README.md) | 一 Skill 一子目录：`SKILL.md`（frontmatter + 用法 + 踩坑 + 约束）+ 配套可执行脚本 | `modao-prototype`、`read-web`、`yuque-docs` |
 | Agent 提示词 | [`agent/`](agent/README.md) | 整段复制即可使用的执行者提示词（YAML frontmatter + SKILL 式结构），一文件一角色 | `IM_prompt.md` |
-| HTML 封装 | [`templates/`](templates/README.md) | 单文件自包含 HTML 模板骨架：左侧 tab 栏 / 中间原型截图 / 右侧 PRD 三栏同屏审阅；`samples/` 放示例原型 | `review-template.html`、`samples/IM系统-总览.html` |
-| 交付项目 | [`project/`](project/IM服务群PRD/) | 按具体 PRD 落地的成品页（非模板）：单文件离线 HTML + 过程记录 | `IM服务群PRD/`（v0.2.0） |
+| HTML 封装 | [`templates/`](templates/README.md) | 单文件自包含功能讲解模板：七组导航、九章正文、截图点卡、连线、点级版本与完整正文；`samples/` 放示例原型 | `review-template.html` v2.0、`samples/IM系统-总览.html` |
+| 交付项目 | [`project/`](project/) | 按具体 PRD 落地的成品页（非模板）：单文件离线 HTML + 过程记录 | `IM服务群PRD/`、`物流配置/` |
 
-四者关系：
+主要内容关系：
 
 ```
 templates/samples/（示例原型，只读）──┐
-                                       ├─► Agent 提示词（IM_prompt）──► templates/ 三栏审阅页 ──► project/ 交付
-PRD（已整理）──────────────────────────┘   按页归位：导航项 / 画布截图 / 右侧 PRD 三者对齐
+                                       ├─► Agent 提示词（IM_prompt）──► templates/ 功能讲解页 ──► project/ 交付
+PRD（已整理）──────────────────────────┘   七组导航 / 九章正文 / 截图点卡与连线
                                             ▲
                                             └──── skills/：能力脚本 + 用法，供提示词调用 ────┘
 ```
@@ -26,13 +28,20 @@ PRD（已整理）────────────────────�
 ## 仓库结构
 
 ```
-IM_chat_group/
+IM_Pm_file/
 ├─ README.md                     # 本文件：总览与导航
+├─ CONTRIBUTING.md               # 提交与验证约定
+├─ SECURITY.md                   # 凭据与安全问题处理
+├─ LICENSE                       # 本仓库 MIT 许可
+├─ .gitattributes                # 文本换行与二进制文件规范
+├─ .gitignore                    # 运行时、凭据和生成物排除规则
+├─ .github/
+│  └─ workflows/ci.yml           # GitHub 仓库级检查
 ├─ agent/
 │  ├─ README.md                  # 提示词形态的使用与维护约定
 │  ├─ IM_prompt.md               # 需求转化智能体角色提示词（SKILL 式，现行版）
-│  └─ IM_pm_prompt.md            # 早期纯 Markdown 版本（已取代，保留备查）
-├─ skills/                       # 能力都在这里：脚本 + SKILL.md，别处不再放工具
+│  └─ _backup/                   # 历史提示词快照，只读备查
+├─ skills/                       # 可复用的外部能力：脚本 + SKILL.md
 │  ├─ README.md                  # Skill 规范、现有清单、与其它目录的分工
 │  ├─ modao-prototype/
 │  │  ├─ SKILL.md                # 直连墨刀：何时用、命令、踩坑、只读约束
@@ -40,35 +49,45 @@ IM_chat_group/
 │  ├─ read-web/
 │  │  ├─ SKILL.md                # 读网页：何时用、命令、踩坑
 │  │  └─ webread/                # read.mjs (+ cache/out 不入库)
-│  └─ yuque-docs/
-│     ├─ SKILL.md                # 读语雀：知识库 / 文档 / 章节切片，只读
-│     └─ yuque/                  # lib / auth / repos / doc (+ state.json 不入库)
+│  ├─ yuque-docs/
+│  │  ├─ SKILL.md                # 读语雀：知识库 / 文档 / 章节切片，只读
+│  │  └─ yuque/                  # lib / auth / repos / doc (+ state.json 不入库)
+│  └─ <未来的 skill>/            # SKILL.md + scripts/ + references/
 ├─ templates/
 │  ├─ README.md                  # 模板说明、替换规则、交付命名
-│  ├─ review-template.html       # 原型与 PRD 同屏的设计审阅模板 v0.1
+│  ├─ review-template.html       # 七组导航、九章、截图点卡与点级版本模板 v2.0
 │  └─ samples/                   # 示例原型（只读）：README.md + IM系统-总览.html
 ├─ project/
-│  └─ IM服务群PRD/               # 交付成品：语雀 PRD「IM服务群PRD」转成的离线审阅页
-│     ├─ README.md               # ★ 交付目录索引：先看哪个、怎么用
-│     ├─ html/                   # 审阅页面（双击即开，离线可用）
-│     │  ├─ 设计审阅.v0.2.0.html  # v0.2.0 现行版（第 1–8 章全量，22.99 MB / 154 节点 / 146 图）
-│     │  ├─ 设计审阅.html         # v0.1.0 工作版（第 1–7 章，4.38 MB）
-│     │  └─ 设计审阅.v0.1.0.html  # v0.1.0 冻结存档
-│     └─ docs/                   # 文档
-│        ├─ 上下文交接.md         # ★ 总纲：铁律 / 技术实现 / 校验体系 / 踩坑 / 未完成项
-│        ├─ 进度记录.md           # 进度表：逐条需求对照、校验结果
-│        └─ 会话记录.md           # 历史：时间线与用户原话锚点
-├─ LICENSE                       # MIT
-└─ .gitignore
+│  ├─ IM服务群PRD/               # 交付成品：离线审阅页
+│  │  ├─ README.md               # 交付目录索引
+│  │  ├─ html/                   # 审阅页面（双击即开，离线可用）
+│  │  └─ docs/                   # 交接、进度与会话记录
+│  └─ 物流配置/                  # 交付成品：物流配送配置功能讲解页
+│     ├─ README.md               # 项目背景、结论与待确认规则
+│     ├─ html/                   # 功能讲解与审阅页面
+│     ├─ docs/                   # PRD 草稿与项目结论
+│     └─ _image/                 # 功能讲解引用的独立原型截图
+└─ （本机生成，不入库）
+   └─ */node_modules/            # 各机器自行安装
 ```
 
 ## 快速开始
 
 1. **当提示词用**：复制 `agent/IM_prompt.md` 全文 → 粘到对话模型 → 附墨刀原型截图（按页命名）+ 页面清单 → 附已整理好的 PRD。原型也可以直接用 `node skills/modao-prototype/modao/cli.mjs` 取，见 [`skills/README.md`](skills/README.md)；示例原型见 [`templates/samples/`](templates/samples/README.md)。
-2. **当模板用**：复制 `templates/review-template.html` → 截图 base64 转进 `#prototype` → PRD 按页放进 `design` → 填完文件头占位符 → 交付。
-3. **看实际成品**：直接双击 `project/IM服务群PRD/html/设计审阅.v0.2.0.html`（单文件离线，无外部依赖、无联网请求）。接手前先读 `project/IM服务群PRD/docs/上下文交接.md`——里面是完整上下文：内容铁律、构建链、校验体系、20 条踩坑、未完成项。
-4. **归档交付物**：生成的 HTML 默认被 `.gitignore` 忽略（`output/`、`*.local.html`），要入库用 `git add -f`。
+2. **当模板用**：复制 `templates/review-template.html` → 替换 `DATA.images / pages / points / riskNames / chapters` → 删除示例占位 → 浏览器验证七组导航、截图点卡、连线、版本、全文和断网资源。
+3. **看实际成品**：直接双击 `project/IM服务群PRD/html/设计审阅.v0.2.0.html`，或从 [`project/物流配置/README.md`](project/物流配置/README.md) 进入物流配置交付页。两者均为单文件离线页面。
+4. **归档交付物**：生成的 HTML 默认被 `.gitignore` 忽略（`output/`、`*.local.html`）；确需留存时只对明确路径使用 `git add -f <文件>`，不要强制加入整个输出目录。
 5. **加新能力**：在 `skills/<skill-name>/` 下写 `SKILL.md` + 脚本，按 [`skills/README.md`](skills/README.md) 的字段说明填。外部能力只放这里，不再新开 `tools/` 之类目录。
+## 开发与验证
+
+仓库级 GitHub Actions 会拒绝误提交的依赖、凭据、日志和压缩包。提交前还应运行：
+
+```powershell
+git diff --check
+git status --short
+```
+
+贡献流程见 [`CONTRIBUTING.md`](CONTRIBUTING.md)，安全问题见 [`SECURITY.md`](SECURITY.md)。
 
 ## 变更纪律
 
@@ -80,21 +99,41 @@ IM_chat_group/
 
 ## 上传到 Git
 
-远程仓库：`https://github.com/Tcl408h/IM_Pm_file`，分支 `main`，现行标签 `v0.2.0`。
+远程仓库：`https://github.com/Tcl408h/IM_Pm_file`，主分支为 `main`。
 
-```bash
-git remote add origin https://github.com/Tcl408h/IM_Pm_file.git
-git branch -M main
-git push -u origin main --tags
+首次克隆：
+
+```powershell
+git clone https://github.com/Tcl408h/IM_Pm_file.git
+cd .\IM_Pm_file
 ```
 
 后续日常提交：
 
-```bash
-git add -A
-git commit -m "docs: 调整提示词边界说明"
+```powershell
+git status --short
+git diff --check
+git add <明确路径>
+git commit -m "docs: 调整仓库目录说明"
 git push
 ```
+
+提交前用明确路径暂存文件，并确认暂存区没有运行产物或凭据：
+
+```powershell
+git diff --cached --stat
+git diff --cached
+git ls-files -ci --exclude-standard
+```
+
+其中 `git ls-files -ci --exclude-standard` 必须没有输出，表示没有文件被强制跟踪却本应忽略。
+
+### 当前 Git 整理结果
+
+- 根目录已补 `.gitattributes`、`.github/workflows/ci.yml`、`CONTRIBUTING.md`、`SECURITY.md`，并修正 README 的目录树、物流配置入口和失效链接。
+- `.gitignore` 已覆盖依赖目录、令牌、`.npmrc`、`.pypirc`、SSH 私钥、
+  证书、缓存、日志和 tarball；锁文件不再被误排除。
+- 历史提示词备份中的相对链接已修正；最近一次检查覆盖 30 份 Markdown、93 个 Git 候选和发布包内容，未发现本地断链、高置信度凭据或被强制跟踪的忽略文件。
 
 提交信息用简化的 Conventional Commits：
 
@@ -113,8 +152,9 @@ chore:  仓库配置、忽略规则
 | 语雀令牌 | `skills/yuque-docs/yuque/state.json` | 只读 scope，但仍等于账号读权限 |
 | 授权待打开链接 | `skills/modao-prototype/modao/open-url.txt` | 带 `state` / `code_challenge`，一次性凭据 |
 | 抓取缓存与导出 | `skills/*/*/cache/`、`skills/*/*/out/` | 本机运行时产物 |
-| `.env*`、`*.pem`、`*.key`、`secrets/`、`credentials/` | 任意位置 | 密钥兜底规则 |
-| 本机安装产物 | `node_modules/`、`pnpm-lock.yaml` | 各机器自行安装 |
+| `.env*`、`.npmrc`、`.pypirc`、SSH 私钥、`*.pem`、`*.key`、`secrets/`、`credentials/` | 任意位置 | 密钥兜底规则 |
+| 本机安装产物 | `node_modules/`、`coverage/` | 各机器自行安装或生成；锁文件按所用包管理器正常入库 |
+| 打包、日志与临时归档 | `*.tgz`、`*.log` | 可重复生成，不进入源码历史 |
 | 生成的交付 HTML | `output/`、`*.local.html` | 需留存时用 `git add -f` 显式添加 |
 | 反复重导的原型大文件 | `*.export.html`、`*.temp.html`、`templates/**/*-副本.*` | 随源文件重导即可，没必要进历史 |
 | 一次性诊断/构建脚本 | 根目录 `_tmp_*.js`、`_tmp_*.json`、`_tmp_*.mjs`、`_tmp_*.md` | 解析器、构建器、校验脚本与会话缓存，用完即弃 |
@@ -146,6 +186,11 @@ chore:  仓库配置、忽略规则
 | v0.18.0 | 2026-11-18 | **`设计审阅.v0.2.0.html` 第 8 章全量接入**（22.96 MB / 154 节点 / 146 内联 PNG），标签 `v0.2.0`。要点：① 语雀第 8 章按标题层级建树，保留原文编号（8.1.2 处理人端、8.2 WEB 端），154 节点逐层对齐；② 中间画布**只放原型截图**、右栏放该节点**完整 PRD 正文**，一个层级一个层级看，不混放；③ 9 列表格全量展开、不限高限宽，短内容列 `nowrap`；④ 表格内嵌图片在 WEB 端转 `〔图片：PSn〕` 标签，146 张截图全部内联 base64、图片地址 0 泄漏；⑤ 正文按原文出现顺序渲染（`blocks` 数组），列表项冒号与原文序号逐字还原；⑥ 语雀站内锚点 18 处变可点跳转，第 1–7 章目录 169 项可点；⑦ 截图支持点击放大（滚轮缩放 / 拖动 / Esc / ←→）；⑧ 前七章隐藏右栏与「展开原型」按钮，流程图限宽居中；⑨ 无图中间层 23 个自动落到第一个有图叶子，5 个空叶子保留原文墨刀预留入口；⑩ 章首提示音与 `:::info` 块只出现在第 8 章目录页右栏。校验：162 页运行时遍历 0 异常、内容一致率 100%（2697/2697）、冒号覆盖 762/762 |
 | v0.19.0 | 2026-11-19 | **交付目录按「文档 / 页面」拆分** + 阅读体验三连修。① `project/IM服务群PRD/` 下分成 `html/`（三个审阅页面）与 `docs/`（交接、进度、历史三份文档），`git mv` 保留历史，补一份项目级 README 说明先看哪个；② 列表换行细化：子序号 `2.1 / 2.2 / 2.3` 与冒号条目单独成行（带时间 `HH:MM`、括号内冒号的排除规则，避免切坏 `（展示格式：班次 + HH:MM）`），li 从 416 增至 817，孤立残行 0；③ WEB 端与「页面路径」同级带冒号的键名统一加粗（184 处）；④ 目录树**返回原位**：点击捕获阶段采样滚动位置、返回严格还原，不做自动居中；⑤ **「上次打开」琥珀色标记**：全树只保留一项、`localStorage` 持久化，与 hover 明确区分。校验：反向核对 3242 块缺失 0、非表格 1139 片段缺失 0、表格 2154 格缺失 0、冒号 762/762、序号断裂 0、162 页运行时 0 异常 |
 | v0.20.0 | 2026-11-19 | **审阅页 v0.2.2：修掉一处自动化校验漏掉的真实内容丢失**。① 用户要求「对照原文，把图片和地址对应的 PS1\PS2 都对照一下」——核对确认 `8.2.3.1` 的 PS1–PS5 与原文第 2061–2065 行逐行对应、全部正确（8 张图 = 5 张表格内嵌图 + 3 张段落大图）；② **顺带发现真缺陷**：`_tmp_parse_v4.js` 的 `splitNumberedCell()` 第一层切割只从 `cuts[0]` 起切，**第一个序号之前的引导语从未被读取**，导致单元格里「一句引导语 + 紧跟 1./2./3.」的结构丢失引导语；③ 全库扫描 163 处同类单元格，确认**真实丢失 6 处**（`8.2.3.1` 身份配置列的 `需求描述：…` + `注意边界：`、群成员头像说明的 `写死；` ×2、群公告顶部的 `在群聊页面顶部显示群公告摘要`、公告卡片的 `单条公告展示卡片，包含：`、公告详情的 `公告详情，包含：`、收藏分组的 `列表提供“+ 新增分组”弹出弹窗`），修复后 7/7 探针全部找回；④ 第 8 章目录页右栏新增**阅读提示**「必要时可以查看产品原型，地址如上，单击 IM 产品原型找到对应页面即可」，用蓝灰虚线框 + 「提示」前缀与原文的米黄实线框刻意区分，避免被误当成 PRD 内容。**教训记录**：此前的「100% 一致」按**行**切分核对，行内前半段被丢后后半段仍能对上，故漏检——核对脚本的切分粒度必须比被测代码更细。校验：反向核对 3242 块缺失 0、非表格 1139 片段缺失 0、表格 2154 格未找到 1（修复前 10）、冒号 762/762、序号断裂 0、162 页运行时 0 异常、提示块未混入任何节点正文 |
+| v0.21.0 | 2026-12-02 | **功能讲解模板 v2.0 + Agent 提示词 v2.0.0**：以用户提供的新版成品为结构样本，模板改为七组分组导航、九章正文、截图点卡与真实连线、点级版本、完整正文和原图查看；业务内容集中到 `DATA`。Agent 提示词移除旧三栏 `data-page / data-go / #prototype / #prd` 约定，改为截图优先、点级定位、原文对齐、单文件与浏览器验证流程 |
+| v0.22.0 | 2026-12-02 | 新增 `project/物流配置/html/物流配送配置-功能讲解-v0.2.0.html`：按墨刀「物料」实际页面同步 9 个页面、16 个功能点和 10 张内嵌原型/流程图；正文只保留语雀「物流配送配置」原文，候选版本待用户确认 |
+| v0.25.0 | 2026-12-03 | **按 Git 上传标准整理仓库**：补齐根目录 CI、`.gitattributes`、贡献与安全说明；同步 README 的仓库结构、物流配置入口、上传检查和版本记录；补强 `.gitignore` 的 `.npmrc`、`.pypirc`、SSH 私钥、日志与打包规则并保留锁文件；修复历史提示词备份断链 |
+| v0.26.0 | 2026-12-03 | **物流配置页按现行来源重新对齐**：项目背景、项目目标改为语雀原文；补齐兜底策略列表项、匹配规则筛选项和匹配规则列表项，并更新仓库省份规则；WEB、APP/PDA、POS 的未启用、已匹配、未匹配截图分别按墨刀最新画布导出，不再用 APP 单图代替四端。当前为 18 个页面、25 个功能点、16 张内嵌图片 |
+| v0.27.0 | 2026-12-03 | **清理项目内插件残留**：移除上下文压缩运行时、钩子、启动包装和文档引用；独立插件保留在项目仓库外，并继续通过自己的启动项运行 |
 
 ## 许可证
 

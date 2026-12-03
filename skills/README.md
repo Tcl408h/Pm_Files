@@ -28,10 +28,7 @@ skills/
 | [`modao-prototype`](modao-prototype/SKILL.md) | 直连墨刀：列项目、下钻页面目录、定位画布、读文字组件、导出整页 PNG | `node skills/modao-prototype/modao/cli.mjs` | `modao/state.json`（不入库） |
 | [`read-web`](read-web/SKILL.md) | 读网页：正文 / 标题层级 / 图片 / 链接，可存 markdown 或原始 HTML | `node skills/read-web/webread/read.mjs <url>` | 无（`--cookie` 传登录态） |
 | [`yuque-docs`](yuque-docs/SKILL.md) | 读语雀：列知识库、列文档、取整篇 Markdown、按章节切片段 | `node skills/yuque-docs/yuque/repos.mjs` | `yuque/state.json`（不入库，只读 scope） |
-
-两者都是零依赖 Node 脚本（node 20+），无安装步骤，不进 `node_modules`。
-
-这是本项目**唯一**的外部能力来源：不装插件、不改 DSH profile、不挂别的 MCP。
+三个读取型 Skill 都是零依赖 Node 脚本（node 20+），无安装步骤，不进 `node_modules`。
 
 ## SKILL.md 要写什么
 
@@ -52,7 +49,7 @@ skills/
 |---|---|
 | `skills/` | 能力本身：脚本 + 用法说明 |
 | `agent/` | 角色提示词：**指挥**这些能力按固定流程干活 |
-| `templates/` | HTML 外壳（`review-template.html`）+ 示例原型（`samples/`） |
+| `templates/` | 功能讲解 HTML 模板（`review-template.html` v2.0）+ 示例原型（`samples/`） |
 
 > 同一件事不要在两处维护。能力细节写进 `SKILL.md`，`agent/IM_prompt.md` 只引用路径与调用顺序。
 
